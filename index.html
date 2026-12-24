@@ -295,7 +295,7 @@
   @media (max-width: 480px) { .music-control { right: 12px; bottom: 12px; } }
 </style>
 
-<audio id="backgroundMusic" loop controls>
+<audio id="backgroundMusic" loop preload="auto">
    <source src="./nhac-mua-dong-96kbps%20(13).mp3" type="audio/mpeg">
     Trình duyệt không hỗ trợ phát nhạc.
 </audio>
@@ -309,6 +309,7 @@
     const music = document.getElementById('backgroundMusic');
     const button = document.getElementById('musicButton');
     const label = document.getElementById('musicButtonText');
+
     button.addEventListener('click', async function() {
       if (music.paused) {
         try {
@@ -327,6 +328,24 @@
         button.setAttribute('aria-pressed', 'false');
       }
     });
+
+    music.addEventListener('play', function() {
+      label.textContent = 'Tắt nhạc';
+      button.setAttribute('aria-label', 'Tắt nhạc nền');
+      button.setAttribute('aria-pressed', 'true');
+    });
+
+    music.addEventListener('pause', function() {
+      label.textContent = 'Bật nhạc';
+      button.setAttribute('aria-label', 'Phát nhạc nền');
+      button.setAttribute('aria-pressed', 'false');
+    });
+
+    music.addEventListener('error', function() {
+      label.textContent = 'Không tải được nhạc';
+      button.setAttribute('aria-label', 'Không thể phát nhạc nền');
+    });
+
     music.addEventListener('ended', function() {
       label.textContent = 'Bật nhạc';
       button.setAttribute('aria-label', 'Phát nhạc nền');
