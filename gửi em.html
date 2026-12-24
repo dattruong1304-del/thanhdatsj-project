@@ -1,0 +1,379 @@
+<title>Giáng Sinh An Lành — Dành Riêng Em</title>
+<meta name="claude:search" content="A romantic Christmas greeting page for a beloved partner. Features a heartfelt Vietnamese Christmas wish, falling snow, warm golden lighting, and an intimate love-letter layout. Designed as a digital Christmas card to share with a special someone.">
+<meta name="claude:viewport-fit-sides" content="cover">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  /* Design plan: warm Christmas night. Deep navy sky, candlelight gold, rose love accent, cream text. */
+  :root {
+    --bg-deep: #0a1024;
+    --bg-mid: #111a3a;
+    --bg-card: rgba(255, 248, 235, 0.06);
+    --fg: #f5efe3;
+    --fg-soft: #d9cfbc;
+    --gold: #e8c36a;
+    --gold-soft: #f3d99a;
+    --rose: #e8a4b8;
+    --rose-deep: #c97a93;
+    --green: #7fa88a;
+    --line: rgba(232, 195, 106, 0.25);
+    --shadow: rgba(0, 0, 0, 0.4);
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+      --bg-deep: #1a2340;
+      --bg-mid: #23305a;
+      --bg-card: rgba(255, 248, 235, 0.1);
+      --fg: #f5efe3;
+      --fg-soft: #d9cfbc;
+      --gold: #e8c36a;
+      --gold-soft: #f3d99a;
+      --rose: #e8a4b8;
+      --rose-deep: #c97a93;
+      --green: #7fa88a;
+      --line: rgba(232, 195, 106, 0.3);
+      --shadow: rgba(0, 0, 0, 0.3);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="light"] {
+    --bg-deep: #1a2340;
+    --bg-mid: #23305a;
+    --bg-card: rgba(255, 248, 235, 0.1);
+    --fg: #f5efe3;
+    --fg-soft: #d9cfbc;
+    --gold: #e8c36a;
+    --gold-soft: #f3d99a;
+    --rose: #e8a4b8;
+    --rose-deep: #c97a93;
+    --green: #7fa88a;
+    --line: rgba(232, 195, 106, 0.3);
+    --shadow: rgba(0, 0, 0, 0.3);
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: radial-gradient(ellipse at top, var(--bg-mid) 0%, var(--bg-deep) 60%);
+    color: var(--fg);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 19px;
+    line-height: 1.6;
+    min-height: 100%;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 2rem 3rem;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    height: env(safe-area-inset-top, 0px);
+    z-index: 10;
+    background: var(--bg-deep);
+  }
+
+  .wrap {
+    max-width: 680px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  /* Snow canvas */
+  #snow {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .content {
+    position: relative;
+    z-index: 2;
+  }
+
+  .eyebrow {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-align: center;
+    margin-bottom: 1.2rem;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.6rem, 7vw, 4rem);
+    font-weight: 500;
+    line-height: 1.05;
+    text-align: center;
+    margin: 0 0 0.4rem;
+    color: var(--gold-soft);
+    text-wrap: balance;
+    letter-spacing: -0.01em;
+  }
+  h1 em {
+    font-style: italic;
+    color: var(--rose);
+    font-weight: 400;
+  }
+
+  .date {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    color: var(--fg-soft);
+    text-align: center;
+    margin-bottom: 2.6rem;
+    text-transform: uppercase;
+  }
+
+  .ornament {
+    text-align: center;
+    margin: 1.6rem 0;
+    color: var(--gold);
+    font-size: 1.4rem;
+    letter-spacing: 0.4em;
+  }
+
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: clamp(1.8rem, 4vw, 2.6rem);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    box-shadow: 0 20px 60px -20px var(--shadow);
+  }
+
+  .letter {
+    font-size: 1.15rem;
+    line-height: 1.75;
+  }
+  .letter p {
+    margin: 0 0 1.1rem;
+  }
+  .letter .salute {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.4rem;
+    color: var(--gold-soft);
+    margin-bottom: 1.4rem;
+  }
+  .letter .sign {
+    margin-top: 1.6rem;
+    font-style: italic;
+    color: var(--rose);
+    text-align: right;
+  }
+
+  .wishes {
+    margin-top: 2rem;
+    display: grid;
+    gap: 0.9rem;
+  }
+  .wish {
+    display: flex;
+    gap: 0.9rem;
+    align-items: baseline;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .wish:last-child { border-bottom: none; }
+  .wish .num {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--gold);
+    font-size: 1.1rem;
+    min-width: 1.6rem;
+  }
+  .wish .txt {
+    flex: 1;
+  }
+  .wish .txt strong {
+    color: var(--gold-soft);
+    font-weight: 500;
+  }
+
+  .heart {
+    display: block;
+    margin: 2.4rem auto 0;
+    width: 64px;
+    height: 64px;
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+  }
+
+  .footer {
+    text-align: center;
+    margin-top: 2.4rem;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--fg-soft);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .heart { animation: none; }
+    #snow { display: none; }
+  }
+</style>
+
+<div class="wrap content">
+  <div class="eyebrow">Merry Christmas · Giáng Sinh An Lành</div>
+  <h1>Chúc em một <em>Giáng Sinh</em><br>ấm áp và tròn đầy</h1>
+  <div class="date">24 · 12 · 2026</div>
+
+  <div class="ornament">✦ ❄ ✦</div>
+
+  <div class="card">
+    <div class="letter">
+      <p class="salute">Em yêu của anh,</p>
+      <p>Giáng Sinh năm nay, anh không có món quà nào lớn lao để trao em, chỉ có những lời này - viết ra từ đáy lòng, dành riêng cho em, người mà anh thương nhất trên đời.</p>
+      <p>Mùa đông lạnh, nhưng mỗi khi nghĩ đến em, anh lại thấy ấm. Em là ánh đèn nhỏ trong căn phòng mùa đông của anh, là ly cacao nóng trong buổi tối giá rét, là bản nhạc Giáng Sinh mà anh muốn nghe mãi không thôi.</p>
+      <p>Anh biết năm nay không phải năm dễ dàng với em. Nhưng em hãy nhớ: dù thế giới ngoài kia có lạnh đến đâu, arms của anh luôn là nơi em có thể về. Anh sẽ ở đây - không chỉ trong mùa Giáng Sinh, mà trong tất cả những ngày còn lại.</p>
+      <p class="sign">- Mãi là của em ♥</p>
+    </div>
+
+    <div class="wishes">
+      <div class="wish">
+        <span class="num">1.</span>
+        <span class="txt"><strong>Sức khỏe</strong> - Mong em luôn mạnh khỏe, ngủ ngon và cười nhiều mỗi ngày.</span>
+      </div>
+      <div class="wish">
+        <span class="num">2.</span>
+        <span class="txt"><strong>Bình yên</strong> - Mong mọi lo lắng trong lòng em được xoa dịu, mọi giấc mơ được an yên.</span>
+      </div>
+      <div class="wish">
+        <span class="num">3.</span>
+        <span class="txt"><strong>Hạnh phúc</strong> - Mong em tìm thấy niềm vui trong những điều nhỏ bé, và biết rằng em luôn được yêu thương.</span>
+      </div>
+      <div class="wish">
+        <span class="num">4.</span>
+        <span class="txt"><strong>Ước mơ</strong> - Mong năm mới mang đến cho em những cơ hội mới, và anh sẽ là người cổ vũ em đầu tiên.</span>
+      </div>
+      <div class="wish">
+        <span class="num">5.</span>
+        <span class="txt"><strong>Tình yêu</strong> - Mong tình yêu của chúng mình ngày càng sâu đậm, và mỗi Giáng Sinh đều có em bên cạnh anh.</span>
+      </div>
+    </div>
+  </div>
+
+  <svg class="heart" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M12 21s-7.5-4.6-9.5-8.5C1 9.5 2.5 6 5.5 6c2 0 3.5 1.2 4.5 2.8C11 7.2 12.5 6 14.5 6c3 0 4.5 3.5 3 6.5C19.5 16.4 12 21 12 21z" fill="var(--rose)" stroke="var(--rose-deep)" stroke-width="0.6"/>
+  </svg>
+
+  <div class="footer">Với tất cả tình yêu · Giáng Sinh 2026</div>
+</div>
+
+<canvas id="snow"></canvas>
+
+<style>
+  .music-control {
+    position: fixed; right: 20px; bottom: 20px; z-index: 20;
+    display: flex; align-items: center; gap: 9px;
+    padding: 11px 16px; border: 1px solid var(--gold); border-radius: 999px;
+    background: rgba(10, 16, 36, 0.88); color: var(--fg);
+    font: 500 12px 'Inter', sans-serif; letter-spacing: .04em;
+    box-shadow: 0 8px 28px rgba(0,0,0,.28); cursor: pointer;
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  }
+  .music-control:hover { background: rgba(30, 39, 70, .96); }
+  .music-control:focus-visible { outline: 2px solid var(--gold-soft); outline-offset: 4px; }
+  @media (max-width: 480px) { .music-control { right: 12px; bottom: 12px; } }
+</style>
+
+<audio id="backgroundMusic" loop preload="metadata">
+  <source src="winter-playlist.mp3" type="audio/mpeg">
+  Trình duyệt của bạn không hỗ trợ phát âm thanh.
+</audio>
+<button class="music-control" id="musicButton" type="button" aria-label="Phát nhạc nền" aria-pressed="false">
+  <span aria-hidden="true">♫</span><span id="musicButtonText">Bật nhạc</span>
+</button>
+
+<script>
+  // Background music: browsers require a user gesture before audio can start.
+  (function() {
+    const music = document.getElementById('backgroundMusic');
+    const button = document.getElementById('musicButton');
+    const label = document.getElementById('musicButtonText');
+    button.addEventListener('click', async function() {
+      if (music.paused) {
+        try {
+          await music.play();
+          label.textContent = 'Tắt nhạc';
+          button.setAttribute('aria-label', 'Tắt nhạc nền');
+          button.setAttribute('aria-pressed', 'true');
+        } catch (error) {
+          label.textContent = 'Thử bật lại';
+          button.setAttribute('aria-label', 'Thử phát nhạc nền lại');
+        }
+      } else {
+        music.pause();
+        label.textContent = 'Bật nhạc';
+        button.setAttribute('aria-label', 'Phát nhạc nền');
+        button.setAttribute('aria-pressed', 'false');
+      }
+    });
+    music.addEventListener('ended', function() {
+      label.textContent = 'Bật nhạc';
+      button.setAttribute('aria-label', 'Phát nhạc nền');
+      button.setAttribute('aria-pressed', 'false');
+    });
+  })();
+
+  // Falling snow
+  (function() {
+    const canvas = document.getElementById('snow');
+    const ctx = canvas.getContext('2d');
+    let flakes = [];
+    let w, h;
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    const N = 90;
+    for (let i = 0; i < N; i++) {
+      flakes.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 2.2 + 0.6,
+        vy: Math.random() * 0.6 + 0.3,
+        vx: (Math.random() - 0.5) * 0.4,
+        o: Math.random() * 0.5 + 0.3
+      });
+    }
+    function step() {
+      ctx.clearRect(0, 0, w, h);
+      for (const f of flakes) {
+        f.y += f.vy;
+        f.x += f.vx;
+        if (f.y > h) { f.y = -4; f.x = Math.random() * w; }
+        if (f.x > w) f.x = 0;
+        if (f.x < 0) f.x = w;
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(245, 239, 227, ' + f.o + ')';
+        ctx.fill();
+      }
+      requestAnimationFrame(step);
+    }
+    step();
+  })();
+</script>
